@@ -31,6 +31,14 @@ The advantage is largest exactly where Fourier methods struggle: at L = 60, abou
 
 **Choosing the penalty.** The dictionary minimises $\|y-Ax\|^2+\mu\|Hx\|^2$ with $H=\mathrm{diag}(q^p)$. Settings were compared on a *separate* random seed. $\mu=1,\ p=1$ was best there (0.56 success, versus 0.07–0.31 for the other settings) and is used everywhere else. The full table is in `results/summary.json["validation"]`.
 
+### Why short records need the dictionary
+
+![The cosine of the smallest principal angle reaches zero at 84 and 168 samples](figures/subspace_overlap.png)
+
+The primitive frequencies $k/7$ and $m/12$ are distinct, so each cross term sums to zero over a full 84-sample cycle. At $L=120$, the window covers ten periods of 12 but leaves 36 samples after the first common cycle, giving an overlap of 0.235. We measure overlap with the cosine of the smallest principal angle because even the closest pair of directions must be perpendicular for the subspaces to be orthogonal. With nonzero overlap, projecting onto each subspace separately can count part of the same signal twice. The dictionary fits all periods together by penalised least squares, so each component has to improve the fit enough to justify its penalty.
+
+Run `python3 experiments/subspace_angles.py` to regenerate the plot.
+
 ## 2. Bearing faults
 
 A synthetic outer-race fault is simulated at the PRONOSTIA sampling rate (25.6 kHz). Every ball pass excites a 5 kHz resonance, and the pass times carry 1% random slip. Added on top are shaft harmonics at 30 and 60 Hz and white noise (std 1). The processing chain is the standard one: band-pass around the resonance, Hilbert envelope. Because Ramanujan methods need **integer** periods, the envelope is then resampled to 21 samples per shaft revolution (the discrete analogue of order tracking). With BPFO = 4.2 × shaft speed, the fault period is exactly 5 samples.

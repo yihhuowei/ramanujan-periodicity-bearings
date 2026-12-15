@@ -1,3 +1,5 @@
+from math import gcd
+
 import numpy as np
 
 from ramanujan.core import (NestedPeriodicDictionary, euler_phi, ramanujan_sum, strongest_periods,
@@ -37,3 +39,29 @@ def test_filter_bank_responds_to_the_right_period():
     x = np.tile(c - c.mean(), 60)
     out = ramanujan_filter_bank(x, 10).mean(axis=1)
     assert np.argmax(out[1:]) + 2 == 5
+
+
+def mobius(n):
+    """Return the Möbius function for a positive integer by trial division."""
+    sign = 1
+    divisor = 2
+    while divisor * divisor <= n:
+        if n % divisor == 0:
+            n //= divisor
+            if n % divisor == 0:
+                return 0
+            sign = -sign
+        divisor += 1
+    return -sign if n > 1 else sign
+
+
+def test_mobius_small_values():
+    assert [mobius(n) for n in range(1, 11)] == [1, -1, -1, 0, -1, 1, -1, 0, 0, 1]
+
+
+def test_von_sterneck_formula():
+    for q in range(1, 31):
+        for n in range(2 * q):
+            d = q // gcd(n, q)
+            expected = mobius(d) * euler_phi(q) // euler_phi(d)
+            assert ramanujan_sum(q, n) == expected, (q, n)
