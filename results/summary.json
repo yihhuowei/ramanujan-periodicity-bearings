@@ -1,0 +1,299 @@
+{
+  "validation": [
+    {
+      "mu": 1e-06,
+      "penalty_power": 1.0,
+      "success": 0.22666666666666666
+    },
+    {
+      "mu": 1e-06,
+      "penalty_power": 2.0,
+      "success": 0.22
+    },
+    {
+      "mu": 0.0001,
+      "penalty_power": 1.0,
+      "success": 0.22666666666666666
+    },
+    {
+      "mu": 0.0001,
+      "penalty_power": 2.0,
+      "success": 0.30666666666666664
+    },
+    {
+      "mu": 0.01,
+      "penalty_power": 1.0,
+      "success": 0.2866666666666667
+    },
+    {
+      "mu": 0.01,
+      "penalty_power": 2.0,
+      "success": 0.30666666666666664
+    },
+    {
+      "mu": 1.0,
+      "penalty_power": 1.0,
+      "success": 0.56
+    },
+    {
+      "mu": 1.0,
+      "penalty_power": 2.0,
+      "success": 0.07333333333333333
+    }
+  ],
+  "mc": {
+    "trials": 300,
+    "lengths": [
+      30,
+      45,
+      60,
+      90,
+      120,
+      180
+    ],
+    "snr_db": [
+      -6,
+      -3,
+      0,
+      3,
+      6,
+      10
+    ],
+    "methods": [
+      "ramanujan_dictionary",
+      "fourier",
+      "fourier_per_dim"
+    ],
+    "success_vs_length_0dB": [
+      [
+        0.19,
+        0.0,
+        0.06333333333333334
+      ],
+      [
+        0.32666666666666666,
+        0.023333333333333334,
+        0.11666666666666667
+      ],
+      [
+        0.4666666666666667,
+        0.09333333333333334,
+        0.19333333333333333
+      ],
+      [
+        0.83,
+        0.43666666666666665,
+        0.4533333333333333
+      ],
+      [
+        0.98,
+        0.8066666666666666,
+        0.6966666666666667
+      ],
+      [
+        1.0,
+        1.0,
+        0.9266666666666666
+      ]
+    ],
+    "success_vs_snr_L60": [
+      [
+        0.19333333333333333,
+        0.0033333333333333335,
+        0.04
+      ],
+      [
+        0.31,
+        0.016666666666666666,
+        0.10666666666666667
+      ],
+      [
+        0.4866666666666667,
+        0.09666666666666666,
+        0.19666666666666666
+      ],
+      [
+        0.6866666666666666,
+        0.21,
+        0.35
+      ],
+      [
+        0.7766666666666666,
+        0.43333333333333335,
+        0.4
+      ],
+      [
+        0.8566666666666667,
+        0.6533333333333333,
+        0.38666666666666666
+      ]
+    ]
+  },
+  "bearing": {
+    "0.05": {
+      "n_env_samples": 32,
+      "auc": {
+        "0.5": {
+          "rms": 0.49577499999999997,
+          "kurtosis": 0.510475,
+          "envelope_spectrum_at_bpfo": 0.5456249999999999,
+          "fourier_period_fraction": 0.5062249999999999,
+          "ramanujan_period_fraction": 0.537325
+        },
+        "0.75": {
+          "rms": 0.5067999999999999,
+          "kurtosis": 0.521475,
+          "envelope_spectrum_at_bpfo": 0.717575,
+          "fourier_period_fraction": 0.65645,
+          "ramanujan_period_fraction": 0.672925
+        },
+        "1.0": {
+          "rms": 0.510525,
+          "kurtosis": 0.5399,
+          "envelope_spectrum_at_bpfo": 0.87865,
+          "fourier_period_fraction": 0.809425,
+          "ramanujan_period_fraction": 0.7965000000000001
+        },
+        "1.25": {
+          "rms": 0.521725,
+          "kurtosis": 0.5386,
+          "envelope_spectrum_at_bpfo": 0.9623750000000001,
+          "fourier_period_fraction": 0.923975,
+          "ramanujan_period_fraction": 0.865425
+        },
+        "1.5": {
+          "rms": 0.5491250000000001,
+          "kurtosis": 0.53665,
+          "envelope_spectrum_at_bpfo": 0.9918,
+          "fourier_period_fraction": 0.9707,
+          "ramanujan_period_fraction": 0.93495
+        },
+        "2.0": {
+          "rms": 0.638325,
+          "kurtosis": 0.5467,
+          "envelope_spectrum_at_bpfo": 0.99995,
+          "fourier_period_fraction": 0.9990749999999999,
+          "ramanujan_period_fraction": 0.960575
+        }
+      },
+      "blind_period_correct": {
+        "0.5": {
+          "blind_period_ramanujan": 0.305,
+          "blind_period_fourier": 0.0,
+          "blind_period_fourier_per_dim": 0.135
+        },
+        "0.75": {
+          "blind_period_ramanujan": 0.465,
+          "blind_period_fourier": 0.005,
+          "blind_period_fourier_per_dim": 0.19
+        },
+        "1.0": {
+          "blind_period_ramanujan": 0.67,
+          "blind_period_fourier": 0.01,
+          "blind_period_fourier_per_dim": 0.41
+        },
+        "1.25": {
+          "blind_period_ramanujan": 0.77,
+          "blind_period_fourier": 0.075,
+          "blind_period_fourier_per_dim": 0.74
+        },
+        "1.5": {
+          "blind_period_ramanujan": 0.89,
+          "blind_period_fourier": 0.255,
+          "blind_period_fourier_per_dim": 0.865
+        },
+        "2.0": {
+          "blind_period_ramanujan": 0.91,
+          "blind_period_fourier": 0.665,
+          "blind_period_fourier_per_dim": 0.99
+        }
+      }
+    },
+    "0.1": {
+      "n_env_samples": 63,
+      "auc": {
+        "0.5": {
+          "rms": 0.5177999999999999,
+          "kurtosis": 0.5182,
+          "envelope_spectrum_at_bpfo": 0.58485,
+          "fourier_period_fraction": 0.576075,
+          "ramanujan_period_fraction": 0.556675
+        },
+        "0.75": {
+          "rms": 0.5873750000000001,
+          "kurtosis": 0.5502499999999999,
+          "envelope_spectrum_at_bpfo": 0.7895999999999999,
+          "fourier_period_fraction": 0.767825,
+          "ramanujan_period_fraction": 0.7471749999999999
+        },
+        "1.0": {
+          "rms": 0.708075,
+          "kurtosis": 0.516175,
+          "envelope_spectrum_at_bpfo": 0.9428249999999999,
+          "fourier_period_fraction": 0.91755,
+          "ramanujan_period_fraction": 0.8907750000000001
+        },
+        "1.25": {
+          "rms": 0.7323,
+          "kurtosis": 0.5621750000000001,
+          "envelope_spectrum_at_bpfo": 0.996325,
+          "fourier_period_fraction": 0.990325,
+          "ramanujan_period_fraction": 0.9839
+        },
+        "1.5": {
+          "rms": 0.798475,
+          "kurtosis": 0.638925,
+          "envelope_spectrum_at_bpfo": 0.99995,
+          "fourier_period_fraction": 0.999975,
+          "ramanujan_period_fraction": 0.9993
+        },
+        "2.0": {
+          "rms": 0.93815,
+          "kurtosis": 0.7467250000000001,
+          "envelope_spectrum_at_bpfo": 1.0,
+          "fourier_period_fraction": 1.0,
+          "ramanujan_period_fraction": 1.0
+        }
+      },
+      "blind_period_correct": {
+        "0.5": {
+          "blind_period_ramanujan": 0.205,
+          "blind_period_fourier": 0.0,
+          "blind_period_fourier_per_dim": 0.115
+        },
+        "0.75": {
+          "blind_period_ramanujan": 0.43,
+          "blind_period_fourier": 0.055,
+          "blind_period_fourier_per_dim": 0.34
+        },
+        "1.0": {
+          "blind_period_ramanujan": 0.75,
+          "blind_period_fourier": 0.19,
+          "blind_period_fourier_per_dim": 0.72
+        },
+        "1.25": {
+          "blind_period_ramanujan": 0.955,
+          "blind_period_fourier": 0.695,
+          "blind_period_fourier_per_dim": 0.945
+        },
+        "1.5": {
+          "blind_period_ramanujan": 1.0,
+          "blind_period_fourier": 0.97,
+          "blind_period_fourier_per_dim": 1.0
+        },
+        "2.0": {
+          "blind_period_ramanujan": 1.0,
+          "blind_period_fourier": 1.0,
+          "blind_period_fourier_per_dim": 1.0
+        }
+      }
+    }
+  },
+  "sliding_window": {
+    "window_samples": 63,
+    "hop": 4,
+    "mean_period5_fraction_before_onset": 0.08841095510723712,
+    "mean_period5_fraction_after_onset": 0.6216333127040271
+  },
+  "runtime_s": 39.1
+}
