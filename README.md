@@ -1,5 +1,7 @@
 # Ramanujan-sum periodicity analysis for short, noisy records, with bearing-fault data
 
+> **AI-assisted self-study reproduction.** Most of the code, figures and text here were written by AI coding assistants (Claude and Codex) as a learning exercise. It reproduces published results on a small scale and is not independent research.
+
 Fourier analysis asks *which frequencies* are present. Ramanujan-sum methods (Vaidyanathan 2014; Tenneti & Vaidyanathan 2015) ask *which integer periods* are present. They decompose a signal into **Ramanujan subspaces** $\mathcal S_q$, each spanned by shifts of the integer sequence
 
 $$c_q(n)=\sum_{\substack{1\le k\le q\\ \gcd(k,q)=1}}\cos\!\left(\frac{2\pi k n}{q}\right).$$
@@ -86,7 +88,7 @@ python experiments/run_all.py
 
 ## Limitations and next steps
 
-* The bearing data is simulated. The next step is the real PRONOSTIA run-to-failure records (used in my [bearing RUL project](https://github.com/yihhuowei/ADSP_Final_Project)), where the fault frequencies have to be computed from bearing geometry and the speed is not perfectly constant.
+* The bearing data is simulated. The next step is the real PRONOSTIA run-to-failure records (used in an [ADSP course project on bearing RUL](https://github.com/yihhuowei/ADSP_Final_Project)), where the fault frequencies have to be computed from bearing geometry and the speed is not perfectly constant.
 * Integer periods need resampling. Real speed fluctuations would require proper angular resampling from a tachometer signal, or a period estimate that tolerates non-integer periods.
 * The Monte Carlo uses prime periods so that each component lies in exactly one Ramanujan subspace and success is unambiguous. With composite periods, a decision rule is needed for grouping divisors (e.g. the lcm of the strong periods).
 
